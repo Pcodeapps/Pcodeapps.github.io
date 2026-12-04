@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pcode | برنامه‌های ما</title>
+<meta name="description" content="Pcode — سازنده برنامه‌های اندرویدی رایگان و بدون تبلیغ: تقویم شیعه امیرالمومنین و تم‌ساز.">
+<meta name="theme-color" content="#12151f">
+<meta property="og:title" content="Pcode | برنامه‌های ما">
+<meta property="og:description" content="برنامه‌های اندرویدی رایگان و بدون تبلیغ، ساخته‌شده با دقت و علاقه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312151f'/%3E%3Cpath d='M28 51V26H57A18.5 18.5 0 0 1 57 63H41V76H28V58L34.5 51.5V33H43.5' fill='none' stroke='%2322e3cf' stroke-width='4.5'/%3E%3Cpath d='M52.5 32.5H57A12 12 0 0 1 57 56.5H48.5' fill='none' stroke='%23a855f7' stroke-width='4.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12151f;
+  --bg2:#171b28;
+  --card:rgba(255,255,255,.04);
+  --line:rgba(255,255,255,.09);
+  --text:#e9ecf5;
+  --muted:#9aa2b8;
+  --cyan:#22e3cf;
+  --blue:#5fa8f0;
+  --purple:#a855f7;
+  --grad:linear-gradient(120deg,var(--cyan),var(--blue) 50%,var(--purple));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* پس‌زمینه */
+.bg-grid{
+  position:fixed;inset:0;z-index:-2;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);
+}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+.blob.b1{width:420px;height:420px;background:var(--cyan);top:-140px;right:-120px;animation:float 14s ease-in-out infinite}
+.blob.b2{width:460px;height:460px;background:var(--purple);bottom:-180px;left:-140px;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,60px) scale(1.1)}}
+
+/* هدر */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(18,21,31,.7);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;direction:ltr}
+.brand svg{width:40px;height:40px}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{color:var(--muted);font-size:.95rem;transition:color .2s}
+.nav ul a:hover{color:var(--text)}
+
+/* هیرو */
+.hero{padding:90px 0 70px;text-align:center;position:relative}
+.hero-logo{width:170px;height:170px;margin:0 auto 26px;filter:drop-shadow(0 0 28px rgba(95,168,240,.45))}
+.hero-logo .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s ease forwards}
+.hero-logo .draw.d2{animation-delay:.4s}
+.hero-logo .draw.d3{animation-delay:.8s}
+.hero-logo .node{opacity:0;animation:pop .5s ease forwards;animation-delay:1.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:.85rem;margin-bottom:20px;
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:900;line-height:1.35;margin-bottom:16px}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(1rem,2.2vw,1.15rem);max-width:620px;margin:0 auto 34px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:14px;font-weight:700;font-size:1rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-main{background:var(--grad);color:#0d1018;box-shadow:0 8px 30px -8px rgba(95,168,240,.6)}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 36px -8px rgba(168,85,247,.7)}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+
+/* آمار */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.stat{padding:22px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-align:center}
+.stat b{display:block;font-size:1.7rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* بخش‌ها */
+section{padding:80px 0}
+.head{text-align:center;margin-bottom:50px}
+.head small{color:var(--cyan);font-weight:700;letter-spacing:.5px}
+.head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:900;margin-top:6px}
+.head p{color:var(--muted);margin-top:8px}
+
+/* کارت برنامه */
+.app{
+  position:relative;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+  padding:40px;border-radius:28px;margin-bottom:34px;
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.app::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:var(--accent);opacity:.5;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.app::after{
+  content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+  background:var(--glow);filter:blur(100px);opacity:.25;top:-80px;left:-80px;pointer-events:none;
+}
+.app.calendar{--accent:linear-gradient(120deg,#2dd4a7,#d9b45a);--glow:#2dd4a7}
+.app.theme{--accent:linear-gradient(120deg,#8b5cf6,#ec4899);--glow:#8b5cf6}
+.app-info{position:relative;z-index:1}
+.app-top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.app-top img{width:74px;height:74px;border-radius:20px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);background:#222}
+.app-top h3{font-size:1.5rem;font-weight:900;line-height:1.5}
+.app-top .tag{font-size:.8rem;color:var(--muted)}
+.app-info > p{color:#c5cbdb;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{
+  font-size:.85rem;padding:5px 12px;border-radius:99px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+}
+.app .btn-main{background:var(--accent);color:#0d1018}
+.shots{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;height:430px}
+.shots img{
+  position:absolute;width:42%;max-width:200px;border-radius:22px;
+  border:4px solid #0b0d14;box-shadow:0 24px 50px -16px rgba(0,0,0,.85);
+  transition:transform .4s;
+}
+.shots img:nth-child(1){transform:translateX(62%) rotate(7deg) scale(.88);z-index:1}
+.shots img:nth-child(2){transform:translateX(-62%) rotate(-7deg) scale(.88);z-index:1}
+.shots img:nth-child(3){z-index:2}
+.app:hover .shots img:nth-child(1){transform:translateX(72%) rotate(10deg) scale(.9)}
+.app:hover .shots img:nth-child(2){transform:translateX(-72%) rotate(-10deg) scale(.9)}
+.app:hover .shots img:nth-child(3){transform:translateY(-8px)}
+
+/* به‌زودی */
+.soon{
+  text-align:center;padding:42px 24px;border-radius:28px;
+  border:2px dashed var(--line);color:var(--muted);
+}
+.soon .ico{font-size:2.2rem;margin-bottom:6px}
+.soon h3{color:var(--text);font-size:1.25rem;margin-bottom:4px}
+
+/* ویژگی‌ها */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{
+  padding:26px 20px;border-radius:20px;border:1px solid var(--line);background:var(--card);
+  transition:transform .25s,border-color .25s;
+}
+.why div:hover{transform:translateY(-6px);border-color:rgba(95,168,240,.45)}
+.why .ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;
+  background:linear-gradient(135deg,rgba(34,227,207,.15),rgba(168,85,247,.15));margin-bottom:14px;
+}
+.why h4{font-size:1.05rem;margin-bottom:4px}
+.why p{color:var(--muted);font-size:.9rem}
+
+/* فوتر */
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.9rem}
+footer .brand{justify-content:center;margin-bottom:10px}
+footer a{color:var(--cyan)}
+
+/* انیمیشن ظاهر شدن */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* موبایل */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding:28px 20px;gap:10px}
+  .shots{height:360px;order:-1}
+  .why{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .nav ul{display:none}
+  .hero{padding:60px 0 40px}
+  .hero-logo{width:130px;height:130px}
+  .stats{gap:10px}
+  .stat b{font-size:1.3rem}
+  .stat span{font-size:.78rem}
+  .why{grid-template-columns:1fr}
+  .shots{height:300px}
+  .app-top img{width:62px;height:62px}
+  .app-top h3{font-size:1.25rem}
+  .app .btns{flex-direction:column}
+  .app .btn{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero-logo .draw{stroke-dashoffset:0}
+  .hero-logo .node{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- لوگو (یک‌بار تعریف می‌شود و همه‌جا استفاده می‌شود) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="pg" x1="25" y1="22" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22e3cf"/>
+      <stop offset=".5" stop-color="#5fa8f0"/>
+      <stop offset="1" stop-color="#b14ef5"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <g fill="none" stroke="url(#pg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="draw" d="M28 51V26H57A18.5 18.5 0 0 1 57 63H41V76H28V58L34.5 51.5V33H43.5"/>
+        <path class="draw d2" d="M52.5 32.5H57A12 12 0 0 1 57 56.5H48.5"/>
+        <path class="draw d2" d="M43.5 56.5H38L34.5 60V76"/>
+        <path class="draw d3" d="M40.5 71.5V63"/>
+        <path class="draw d3" d="M38.5 44.5H43M48.5 40L44 44.5L48.5 49M54 38L50.5 51M57 40L61.5 44.5L57 49"/>
+        <g class="node" fill="#12151f">
+          <circle cx="46" cy="33" r="2.5"/>
+          <circle cx="34.5" cy="46.5" r="2.5"/>
+          <circle cx="46" cy="56.5" r="2.5"/>
+          <circle cx="34.5" cy="65" r="2.5"/>
+          <circle cx="40.5" cy="69" r="2.5"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><svg><use href="#logo"/></svg><span>Pcode</span></a>
+    <ul>
+      <li><a href="#apps">برنامه‌ها</a></li>
+      <li><a href="#why">چرا Pcode</a></li>
+      <li><a href="#contact">ارتباط</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- هیرو -->
+  <section class="hero">
+    <div class="wrap">
+      <svg class="hero-logo"><use href="#logo"/></svg>
+      <div class="badge"><i></i> برنامه‌های اندرویدی رایگان</div>
+      <h1>ایده‌ها را به <span class="g">کد</span> تبدیل می‌کنیم</h1>
+      <p>Pcode برنامه‌هایی ساده، زیبا و کاربردی می‌سازد؛ رایگان، بدون تبلیغ و با احترام به حریم خصوصی شما.</p>
+      <div class="btns">
+        <a href="#apps" class="btn btn-main">مشاهده برنامه‌ها ↓</a>
+        <a href="#why" class="btn btn-ghost">درباره ما</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>۲+</b><span>برنامه منتشرشده</span></div>
+        <div class="stat"><b>۱۰۰٪</b><span>رایگان</span></div>
+        <div class="stat"><b>۰</b><span>تبلیغ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- برنامه‌ها -->
+  <section id="apps">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>نمونه کارها</small>
+        <h2>برنامه‌های Pcode</h2>
+        <p>روی هر برنامه بزنید تا سایت کاملش را ببینید</p>
+      </div>
+
+      <!-- تقویم شیعه -->
+      <article class="app calendar reveal">
+        <div class="app-info">
+          <div class="app-top">
+            <img src="https://parsagames.github.io/amiralmomenin-site/icon.webp" alt="آیکون تقویم شیعه امیرالمومنین">
+            <div>
+              <h3>تقویم شیعه امیرالمومنین</h3>
+              <div class="tag">اندروید · رایگان · بدون تبلیغ</div>
+            </div>
+          </div>
+          <p>تقویم شمسی، قمری و میلادی در کنار هم، همراه با مناسبت‌های اهل بیت علیهم‌السلام، اوقات شرعی و اذان، قبله‌نما، فازهای ماه و ویجت زیبا برای صفحه اصلی گوشی.</p>
+          <div class="chips">
+            <span>📅 سه تقویم در یکی</span>
+            <span>🕌 مناسبت‌های شیعه</span>
+            <span>🔔 اذان و اوقات شرعی</span>
+            <span>🧭 قبله‌نما</span>
+            <span>🌙 فازهای ماه</span>
+            <span>📿 ذکرشمار و ابجد</span>
+            <span>🧩 ویجت و ۱۱ تم</span>
+          </div>
+          <div class="btns" style="justify-content:flex-start">
+            <a class="btn btn-main" href="https://parsagames.github.io/amiralmomenin-site/">مشاهده و دانلود ←</a>
+          </div>
+        </div>
+        <a class="shots" href="https://parsagames.github.io/amiralmomenin-site/" aria-label="سایت تقویم شیعه">
+          <img src="https://parsagames.github.io/amiralmomenin-site/shot2.webp" alt="فازهای ماه" loading="lazy">
+          <img src="https://parsagames.github.io/amiralmomenin-site/shot3.webp" alt="توضیح مناسبت‌ها" loading="lazy">
+          <img src="https://parsagames.github.io/amiralmomenin-site/shot1.webp" alt="صفحه اصلی برنامه" loading="lazy">
+        </a>
+      </article>
+
+      <!-- تم‌ساز -->
+      <article class="app theme reveal">
+        <div class="app-info">
+          <div class="app-top">
+            <img src="https://parsagames.github.io/theme-maker-site/icon.webp" alt="آیکون تم‌ساز">
+            <div>
+              <h3>تم‌ساز</h3>
+              <div class="tag">اندروید · رایگان · بدون تبلیغ</div>
+            </div>
+          </div>
+          <p>برای ایتا و روبیکا تم روشن یا تیره بسازید؛ عکس دلخواهتان پس‌زمینهٔ چت می‌شود و رنگ‌های تم از خود عکس برداشته می‌شوند. رنگ را دوست نداشتید؟ «تلاش مجدد» را بزنید.</p>
+          <div class="chips">
+            <span>💬 ایتا و روبیکا</span>
+            <span>🌗 روشن و تیره</span>
+            <span>🖼️ عکس دلخواه</span>
+            <span>🎨 رنگ‌های هماهنگ</span>
+            <span>👁️ پیش‌نمایش زنده</span>
+            <span>🔒 بدون ارسال عکس</span>
+          </div>
+          <div class="btns" style="justify-content:flex-start">
+            <a class="btn btn-main" href="https://parsagames.github.io/theme-maker-site/">مشاهده و دانلود ←</a>
+          </div>
+        </div>
+        <a class="shots" href="https://parsagames.github.io/theme-maker-site/" aria-label="سایت تم‌ساز">
+          <img src="https://parsagames.github.io/theme-maker-site/shot1.webp" alt="انتخاب پیام‌رسان و عکس" loading="lazy">
+          <img src="https://parsagames.github.io/theme-maker-site/shot3.webp" alt="رنگ تازه" loading="lazy">
+          <img src="https://parsagames.github.io/theme-maker-site/shot2.webp" alt="پیش‌نمایش تم" loading="lazy">
+        </a>
+      </article>
+
+      <div class="soon reveal">
+        <div class="ico">🚀</div>
+        <h3>برنامه‌های بعدی در راه است</h3>
+        <p>ایده‌های تازه در حال ساخت هستند؛ به‌زودی همین‌جا معرفی می‌شوند.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- چرا Pcode -->
+  <section id="why">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>ارزش‌های ما</small>
+        <h2>چرا برنامه‌های Pcode؟</h2>
+      </div>
+      <div class="why reveal">
+        <div><div class="ico">🎁</div><h4>کاملاً رایگان</h4><p>همهٔ امکانات بدون پرداخت در دسترس شماست.</p></div>
+        <div><div class="ico">🚫</div><h4>بدون تبلیغ</h4><p>هیچ تبلیغ مزاحمی تجربهٔ شما را خراب نمی‌کند.</p></div>
+        <div><div class="ico">🔒</div><h4>حریم خصوصی</h4><p>کارها روی گوشی خودتان انجام می‌شود.</p></div>
+        <div><div class="ico">✨</div><h4>طراحی زیبا</h4><p>ظاهری ساده، فارسی و راحت برای همه.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="brand"><svg><use href="#logo"/></svg><span>Pcode</span></div>
+    <p>ما را در <a href="https://github.com/parsagames">گیت‌هاب</a> دنبال کنید</p>
+    <p>© <span id="y"></span> Pcode — همهٔ حقوق محفوظ است</p>
+  </div>
+</footer>
+
+<script>
+  // سال فوتر به عدد فارسی
+  document.getElementById('y').textContent =
+    new Date().getFullYear().toLocaleString('fa-IR',{useGrouping:false});
+
+  // ظاهر شدن نرم بخش‌ها هنگام اسکرول
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    },{threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('show'); });
+  }
+</script>
+</body>
+</html>
