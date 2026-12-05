@@ -184,6 +184,67 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 footer .brand{justify-content:center;margin-bottom:10px}
 footer a{color:var(--cyan)}
 
+/* ایده‌ها */
+.idea-box{
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start;
+  padding:40px;border-radius:28px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  position:relative;overflow:hidden;
+}
+.idea-box::after{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:var(--purple);filter:blur(110px);opacity:.18;bottom:-120px;right:-100px;pointer-events:none;
+}
+.idea-side{position:relative;z-index:1}
+.idea-side .big{font-size:3rem;line-height:1;margin-bottom:14px}
+.idea-side h3{font-size:1.45rem;font-weight:900;margin-bottom:10px}
+.idea-side p{color:var(--muted);margin-bottom:18px}
+.idea-side ul{list-style:none;display:grid;gap:10px}
+.idea-side li{display:flex;gap:10px;align-items:center;color:#c5cbdb;font-size:.95rem}
+.idea-side li i{
+  font-style:normal;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,rgba(34,227,207,.18),rgba(168,85,247,.18));font-size:.85rem;
+}
+#ideaForm{position:relative;z-index:1;display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+.field label small{color:var(--muted);font-weight:400}
+.field input,.field textarea{
+  width:100%;font:inherit;color:var(--text);
+  background:rgba(10,12,20,.55);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field textarea{min-height:150px;resize:vertical;line-height:1.8}
+.field input::placeholder,.field textarea::placeholder{color:#636b82}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(95,168,240,.15)}
+.count{text-align:left;font-size:.78rem;color:var(--muted);margin-top:4px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#ideaForm .btn{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+#ideaForm .btn:disabled{opacity:.6;cursor:wait;transform:none}
+.form-msg{display:none;padding:12px 16px;border-radius:14px;font-size:.92rem}
+.form-msg.ok{display:block;background:rgba(34,227,207,.1);border:1px solid rgba(34,227,207,.4);color:#7af0e2}
+.form-msg.err{display:block;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.4);color:#fda4af}
+
+/* راه‌های ارتباطی */
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.contact{
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+  padding:30px 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.contact:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 18px 40px -18px var(--c)}
+.contact img{width:76px;height:76px;border-radius:22px;background:#fff;padding:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.contact b{font-size:1.1rem}
+.contact em{
+  font-style:normal;font-size:.85rem;font-weight:700;padding:6px 16px;border-radius:99px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+}
+.contact:hover em{background:var(--c);color:#0d1018;border-color:transparent}
+.contact.eitaa{--c:#f07c22}
+.contact.rubika{--c:#8b5cf6}
+.contact.bale{--c:#17c38e}
+.contact.channel{--c:#f07c22}
+
 /* انیمیشن ظاهر شدن */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
 .reveal.show{opacity:1;transform:none}
@@ -193,6 +254,7 @@ footer a{color:var(--cyan)}
   .app{grid-template-columns:1fr;padding:28px 20px;gap:10px}
   .shots{height:360px;order:-1}
   .why{grid-template-columns:repeat(2,1fr)}
+  .idea-box{grid-template-columns:1fr;padding:28px 20px;gap:26px}
 }
 @media (max-width:560px){
   .nav ul{display:none}
@@ -202,6 +264,12 @@ footer a{color:var(--cyan)}
   .stat b{font-size:1.3rem}
   .stat span{font-size:.78rem}
   .why{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .contacts{grid-template-columns:repeat(2,1fr);gap:10px}
+  .contact{padding:20px 8px;border-radius:20px}
+  .contact img{width:58px;height:58px;border-radius:17px}
+  .contact b{font-size:1rem}
+  .contact em{font-size:.78rem;padding:5px 12px}
   .shots{height:300px}
   .app-top img{width:62px;height:62px}
   .app-top h3{font-size:1.25rem}
@@ -254,6 +322,7 @@ footer a{color:var(--cyan)}
     <ul>
       <li><a href="#apps">برنامه‌ها</a></li>
       <li><a href="#why">چرا Pcode</a></li>
+      <li><a href="#ideas">ایده‌ها</a></li>
       <li><a href="#contact">ارتباط</a></li>
     </ul>
   </div>
@@ -372,9 +441,81 @@ footer a{color:var(--cyan)}
       </div>
     </div>
   </section>
+
+  <!-- ایده‌ها -->
+  <section id="ideas">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>صدای شما</small>
+        <h2>ایده‌های خود را با ما در میان بگذارید</h2>
+        <p>برنامهٔ بعدی Pcode شاید ایدهٔ شما باشد</p>
+      </div>
+      <div class="idea-box reveal">
+        <div class="idea-side">
+          <div class="big">💡</div>
+          <h3>یک ایده، یک پیشنهاد، یک انتقاد</h3>
+          <p>هر چیزی که فکر می‌کنید برنامه‌های ما را بهتر می‌کند یا برنامهٔ تازه‌ای که دوست دارید ساخته شود، برایمان بنویسید. همهٔ پیام‌ها را می‌خوانیم.</p>
+          <ul>
+            <li><i>✍️</i> ایده‌تان را با جزئیات بنویسید</li>
+            <li><i>📮</i> نام و راه ارتباطی اختیاری است</li>
+            <li><i>🚀</i> ایده‌های خوب به برنامه تبدیل می‌شوند</li>
+          </ul>
+        </div>
+        <form id="ideaForm" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="fName">نام <small>(اختیاری)</small></label>
+              <input id="fName" name="name" maxlength="60" placeholder="مثلاً علی" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fContact">راه ارتباطی <small>(اختیاری)</small></label>
+              <input id="fContact" name="contact" maxlength="100" placeholder="شماره یا آیدی ایتا، روبیکا، بله">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fIdea">ایدهٔ شما</label>
+            <textarea id="fIdea" name="idea" maxlength="2000" required placeholder="ایده یا پیشنهادتان را اینجا بنویسید…"></textarea>
+            <div class="count"><span id="ideaCount">۰</span> / ۲۰۰۰</div>
+          </div>
+          <input class="hp" id="fWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-msg" id="formMsg" role="status"></div>
+          <button class="btn btn-main" type="submit" id="sendBtn">ارسال ایده ✈️</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- راه‌های ارتباطی -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>در تماس باشیم</small>
+        <h2>راه‌های ارتباطی</h2>
+        <p>در پیام‌رسان دلخواهتان با ما در ارتباط باشید</p>
+      </div>
+      <div class="contacts reveal">
+        <a class="contact rubika" data-app="rubika" target="_blank" rel="noopener">
+          <img src="data:image/webp;base64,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" alt="روبیکا">
+          <b>روبیکا</b><em>پیام در روبیکا</em>
+        </a>
+        <a class="contact bale" data-app="bale" target="_blank" rel="noopener">
+          <img src="data:image/webp;base64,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" alt="بله">
+          <b>بله</b><em>پیام در بله</em>
+        </a>
+        <a class="contact eitaa" data-app="eitaa" target="_blank" rel="noopener">
+          <img src="data:image/webp;base64,UklGRr4MAABXRUJQVlA4ILIMAADQMwCdASqAAIAAPj0WikMiISEXyY9EIAPEtgBkhxZ/ZuxkuNyf8d/yV+ZDgfos7Gd0P3f/vnSMUz5fPi/5r/pf7B+P3v79QvmAfot/o/6Z/i/117gv7b+oD+mf439m/d4/wH6Le4D++f4D2AP53/l+sW9BP9vfTH/cT4Mf2y/Zr4Gf2X//fWAf//iVf7L2x/3rlwZZ9h37YflfX32O8AL8d/kP+N/KfgrwAfnf9w/4fGn4gHAwyDegf9IefH6O/Zb4Dv1u/6fYR9Gn9wHeZKg3m2Sb5mViux/G9dwqHVa9OOweIc/Ofq838bjHS4lFWveHxpa82zbOPNnmToYsU5uLn1qjr+Vt8OzHxbqiUONw+DStLuquIBQsKpx4Kf0ZBJeesA/OMnhOm4PfA8pzo1vPX41gq9Jh+PRZ8wCm8Y6DKhzo7L4YbBP//orWDyseDdlJvIs70iV0VYuKbHW1wfTRApPwu/RUz0MnL6LLdeTW7bhyjGztSoaMQtbNkzia/Z/zaxmajrbgbRpmyvA7pD/6DZBRlfgPfZwXz4o5Rckelvv5LLdfWAAA/v89WJS1VGX2H+9Ct8EYBFKiGvFqVykuGhsbo5Qz1kG/lzu2pocHlSCFSR8BUUNjc7cJUuiCNJAWFmwYrK3LKnNDzp0HaGlDIRKhmAZNJl6k/pESJd4wLJxP6slPaAtlapIDfEnTmhUZit5Nqvs/+IoH4w4yyzZLs6kMrTAPeNxHHdNWHCGVejiRZdVu/CL05wpqtc+5fT1fGVOCGl++A6Cg8jRMpPYYbkxija//wa82P+lhHPPQQhd/k9ZXlX+FzkegSsIKmzNQlkLUsIFqqCDEvxU1DLuDdhrVj0bdLvPppUUbZTLwW6wpjA9tTlLaGjEcqp2IimXt8o4zjOeWYxbdqC09H7/NBd8aX0ysLQ1eT8pFx29h1K5+AnQoyV25NgGpMyQluig6TOq1W6uKrzNZNo/WkAj3va6qlq774JVPnzmP7/u4OPLEYA7PxGV2Aj5KIH1HjXNDJBd+SYYNkijEwlz/x63IQ1Ke30YIMOEADGtuX8pFLDB7rED0c/mAtRy/95/s0s0r/xcE8flvi78JKelIxG+UrfwiGYpD9xcBTMOLcGAEKTYtO8kXyX17NTXYAiQoldMU5T6PUs9UYKizf7HLqzcoFtUb4xMXLKOiwsLZNef6iYI6pDZ+8m/UMsRvUakWUygdDU8VvenPib9FFYrI+CVImciV4Vyod5uWDpPafsS6R3GcUO4xiLCKXGVl8ov/JWtDqQRBwImcZZ/Ek532QMN/HRK6EwkQj8h5ms7qmeEMc/BFe90aFfPorS0VTMJIaW8YvPuCdOxKDvnAEMFMXB40iMGLQBnxjfcAHI0SsuloMkoJALhx07se56+/iNnxdr4NxN0mtYaTG3YxrQZlFgxM4hfvHvcq9KbtCMPPiaYWBoawY71sDJsMXmh/MZwbYL+fz/A03Iz0bKHXYI3CT4UJJMfTgcrtw8OfJcuExXc26aaQ+50wP7ez/OPLO7WVMeHVmlOKyZsRK61NinO+WAaq9ibmTi2E4jz/pBF2LAnzo5MRMHL7WRJKgv5SuyRwjjTUo9XDcWLuvNeapfqI8lzGWkeQYasS8r0ru2g6aVHIxNpMRvBgxqB1m17iIfUv2OaD/mPq0Jhq0OciSXNLIzs9j9M2xD8f4CkBNi86dob9m0Rdq2VGIfUDJu2vA6bjR0yoA7AHxSlUR8subXOAvxZkzoCBDusymjWFRgiFtXhKIoKTdl4Ftodb5wznA27mduFHABgajfFWjdI3ZvvxgHR53tBxvJPNbFwvaCWIdd733ytZT6whCIYrXIJA9GwEoeLkJ/sbAZZQjZdU6KovgZXer8bxcOMwzuQcrMj0SL2PtoXbESpvCKRE+jUIyoPPFkwJVeOUpYMsKSe+5aiTrm5vIyUbbofQX/uTlx+X93RX8IRQe+Gjkf8QCytsW7Ty/RlJGoa8W2EI3shnzwUHGgRJ9G1v8SgsiHTcmXJp0EGWR6Fn1CI9/EDVu8W5kDHtIGxPM2YhLTsjxdCeeVx/cq5ixPYr7hoy4eVDG/6E8b4hBLJR66KVP9++MsOkXRHvrHGVuUD7rEiX6scLQ0ERR7KZ3orbnl+RUFl8N32byr5Od5cldJn8UvVSFgPJFq3jrZD6oGBP8qQg0yrThhbb6y/WrcZkFMWUrLR7JLgAMmxyfZEl9e7C1ZqHR+Fm9ViAqw5HNEmPy6Z5IOrK634wYZ2fnvUwmBKyVQxbd60zcYsborOXPYVNRCAjcjzsySPGU+n7quiMFM72L9a3nRBUlika0/gbisTAa5TH0cnE5B4nIlJW9XaVt7p7nkxeK0mu6AtfW+V4B84ossB+4qgNuah4tjALjwx6pYa8zfr98c78yX9tTgUnu1aMcdvmD7FoSwrbO80z4REl41VJwZkR32WfuzwU1a6hkc2eIzL3EKMglvEdN8Qx4LWyLkCedUOBfEAUi/POgs875sdjKqs9L46UXmMcfh+7UOk2nX2OIY01yioTrtRpxe7kstM3Mn9SG2xCMHytYC72S29xc/PjA8VXJjkU3QzGvq5pjzYPXdqYla6ogmdvXcXd2gCwiuPdO4BXhlQsg+uQFJc1aLGMEdsRzGZPQ04Yc01ngtTZ9aYFBFT9okzeqZxOeem1IqlCsADEz1APYRc64c8mSJHXwsPFthNSnij0V9r9Mfdc67D/SQKHi3lrCXRKBLuV4YtrAnGH3kg/avOEd0+6b/qeUw9Y0J9uc08WfH+4hsb4pP+FFgvWcuQwlWUaXb8Ti+ExN4JqGWHdWkb7toyTdlr1W1z9qVT23Cn3o7Y0nypwRM6B39WZ5pLS92/dWR/uL9n8u2tf/0wnOda3S/myc/Kg3wEl5cPTM6pfG9QWmDQwID6/uHHXHm+azKkT4dT1qGi4B3jUp/R59irphJGFwzveyEag0U21ksthNWqwlBV6ukPXdJWWIRDcBCeQ0ZahwLH+8/uAnH6V+17vnQtYnWCR108oFPR/srQreJE0RQQ2C7T02cvyfNyMtf1VFVEsbNOZMpcUV0AHVRo6Jqxd8QQvr7qDyXgSVAipjSO+uQ4MRGV/Rq+kV0T1Kqi0lhKXTwfo+MbelbzQuQPcIhpkAYiRgd1i0TNzJbiL8Uv+WUv7l/9cwtLDZPPqkJ+3/vEd4b5rdYUJ4WbkY+ikHmoT3zh6iVVXNMsQWOz+syLkpjYAt9o+OooYxtuAP70okjmG1skweGpwri84hd9YwkC6aFjELjlmpFAC9+bWtBuKd0pk92+5EARv5kjr7LcV5x6ij5nHiYfPbjehkz67/0yt3v6pBHmXWiRZp3Rhj4ix04uUD89QvSA4/TZX7ouffvUDKx0BfPtEHWHLw3hoXgnv1NcsKsbyjOPsE7zeWC9J4/8obxs8InGFxTGJLHhRFs43kIFso/+vPY+0GUmCPxxSjURp2X/1NnKQrlNzbYmFXibPgMVgB65iO7HU0ojbcAB9qfFqkGx6v7fIjn7GBJqAAOatOkY18pSdlDo7EDHt8MpQecaXf5kcOJa2Id6wKz4kJbNEBtx1mvmL9P8X5t7jkMU+f9oDDmZ5jasmMvCal1VAONeAVHPFKujA7TcZt8rM2STSsQl1MsFWneMAITySHYjPhUBOT7n9qTZomtB5zLuZP12gQqLiKruZdebjqxlUnasTr4M5ynoFV90TD8Dxi1F0gtVYjdTHL8ZQz+lchzFQxts2vrv9uyWaGh4AtB9UGtmf4IicHz0KlcN1W83KnAAGVE4CN+o8ySHRnIoIXCpvMDRXCjSy5uJOJ9NiMV9JngFe7uWZmavuQu6DUyu8mlWS2lxBgZy1d5F3ADwt31dI/S5x/r3WysjP9C3aH9v5+x8wqEv7LR/lvkbv/i5LDZ2Ryd6YyyQTW/y7neA/ZeMdXcnpixqYbY/GzxLzAX4LtMmpp0cUzLglx7N5IAsLKXe8bgfRmElQwYUi2nRYI6+IhSLfcJ10sl5P7O5yN7HmSzogUelYETa3ckAmHu3cZIFaFwssIJKwk0xStv9+jEpdUHkkNoOXytNWZQdMivA4UKUq2iRXvcXTetjkj6QbClGSB4XNgr2xLZtujxdaGYgtHnbEbbWIw8xJG+Ale5qUc2+SxIc2vUwb0b5V5O30T5Q0FmPrduQktdePPC2E6ijUyTwfcPAiluZYfeJyXUsCbW/ktDwycTzOCDhhMrzUFldB8vENwgKChwETb/hgrJsEbU4Oo7BlHH2Alezmteq5PZa5fDFr48rvg/RrAnxHgFTWx5JcZZqgTy8/INypWj4HFdAAAAAA" alt="ایتا">
+          <b>ایتا</b><em>پیام در ایتا</em>
+        </a>
+        <a class="contact channel" data-app="channel" target="_blank" rel="noopener">
+          <img src="data:image/webp;base64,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" alt="کانال ایتا">
+          <b>کانال ما در ایتا</b><em>عضویت در کانال</em>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap">
     <div class="brand"><svg><use href="#logo"/></svg><span>Pcode</span></div>
     <p>ما را در <a href="https://github.com/Pcodeapps">گیت‌هاب</a> دنبال کنید</p>
@@ -383,6 +524,68 @@ footer a{color:var(--cyan)}
 </footer>
 
 <script>
+  /* ============ تنظیمات — فقط همین بخش را عوض کنید ============ */
+  var SUPABASE_URL = 'https://ywvqrobvpxavtnrkmvxb.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Rr9Sk45n9mHvLIyVunqU-g_V3Vqz7iQ';
+  var CONTACT = {                       // نام کاربری، دامنهٔ لینک و نام بستهٔ برنامه
+    rubika: { user: 'KALB201GHASEM', host: 'rubika.ir', pkg: 'app.rbmain.a' },
+    bale:   { user: 'kalb_201',      host: 'ble.ir',    pkg: 'ir.nasim' },
+    eitaa:  { user: 'kalb201',       host: 'eitaa.com', pkg: 'ir.eitaa.messenger' },
+    channel:{ user: 'Pcodeapps',     host: 'eitaa.com', pkg: 'ir.eitaa.messenger' }
+  };
+  /* ============================================================ */
+
+  // لینک‌های راه‌های ارتباطی:
+  // در اندروید مستقیم خود برنامه باز می‌شود؛ اگر نصب نبود، نسخهٔ وب همان صفحه باز می‌شود.
+  var isAndroid = /android/i.test(navigator.userAgent);
+  document.querySelectorAll('.contact').forEach(function(a){
+    var c = CONTACT[a.getAttribute('data-app')];
+    var web = 'https://' + c.host + '/' + c.user;
+    a.href = isAndroid
+      ? 'intent://' + c.host + '/' + c.user + '#Intent;scheme=https;package=' + c.pkg +
+        ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+      : web;
+    if (isAndroid) a.removeAttribute('target');
+  });
+
+  // فرم ایده‌ها
+  var form = document.getElementById('ideaForm'),
+      ideaEl = document.getElementById('fIdea'),
+      countEl = document.getElementById('ideaCount'),
+      msgEl = document.getElementById('formMsg'),
+      sendBtn = document.getElementById('sendBtn');
+  function fa(n){ return n.toLocaleString('fa-IR'); }
+  function showMsg(type, text){ msgEl.className = 'form-msg ' + type; msgEl.textContent = text; }
+  ideaEl.addEventListener('input', function(){ countEl.textContent = fa(ideaEl.value.length); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var idea = ideaEl.value.trim();
+    var name = document.getElementById('fName').value.trim();
+    var contact = document.getElementById('fContact').value.trim();
+
+    if (document.getElementById('fWebsite').value) {          // ربات اسپم
+      showMsg('ok', 'ایدهٔ شما با موفقیت ارسال شد. ممنون! 🌟'); form.reset(); return;
+    }
+    if (idea.length < 3) { showMsg('err', 'لطفاً ایده‌تان را بنویسید.'); ideaEl.focus(); return; }
+    if (SUPABASE_URL.indexOf('YOUR-') > -1) { showMsg('err', 'سرور هنوز تنظیم نشده است.'); return; }
+
+    sendBtn.disabled = true; sendBtn.textContent = 'در حال ارسال…';
+    fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/ideas', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ name: name || null, contact: contact || null, idea: idea })
+    }).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      showMsg('ok', 'ایدهٔ شما با موفقیت ارسال شد. ممنون که با ما در میان گذاشتید! 🌟');
+      form.reset(); countEl.textContent = '۰';
+      setTimeout(function(){ sendBtn.disabled = false; sendBtn.textContent = 'ارسال ایده ✈️'; }, 20000);
+    }).catch(function(){
+      showMsg('err', 'ارسال نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.');
+      sendBtn.disabled = false; sendBtn.textContent = 'ارسال ایده ✈️';
+    });
+  });
+
   // سال فوتر به عدد فارسی
   document.getElementById('y').textContent =
     new Date().getFullYear().toLocaleString('fa-IR',{useGrouping:false});
