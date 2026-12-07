@@ -104,6 +104,15 @@ header{
 .stat b{display:block;font-size:1.7rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:.9rem}
 
+/* شمارندهٔ بازدید */
+.visits{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 20px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.92rem;
+}
+.visits b{font-size:1.05rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.visits[hidden]{display:none}
+.stats-wrap{text-align:center}
+
 /* بخش‌ها */
 section{padding:80px 0}
 .head{text-align:center;margin-bottom:50px}
@@ -345,6 +354,9 @@ footer a{color:var(--cyan)}
         <div class="stat"><b>۱۰۰٪</b><span>رایگان</span></div>
         <div class="stat"><b>۰</b><span>تبلیغ</span></div>
       </div>
+      <div class="stats-wrap">
+        <div class="visits" id="visits" hidden>👁️ تعداد بازدید از سایت: <b id="visitCount">۰</b></div>
+      </div>
     </div>
   </section>
 
@@ -585,6 +597,32 @@ footer a{color:var(--cyan)}
       sendBtn.disabled = false; sendBtn.textContent = 'ارسال ایده ✈️';
     });
   });
+
+  // شمارش بازدید: فقط وقتی کاربر واقعاً با صفحه کار کند (برای حذف ربات‌ها) و در هر نشست یک‌بار
+  (function(){
+    var API = SUPABASE_URL.replace(/\/$/, ''), H = { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' };
+    var evs = ['pointerdown','touchstart','keydown','scroll'], counted = false;
+    function done(){ evs.forEach(function(t){ document.removeEventListener(t, once, true); }); }
+    function once(){
+      if (counted) return; counted = true; done();
+      try{ if (sessionStorage.getItem('pc_visit')) return; sessionStorage.setItem('pc_visit', '1'); }catch(x){}
+      try{
+        fetch(API + '/rest/v1/rpc/track_event', { method:'POST', keepalive:true, headers:H,
+          body: JSON.stringify({ p_event:'visit' }) }).catch(function(){});
+      }catch(x){}
+    }
+    evs.forEach(function(t){ document.addEventListener(t, once, true); });
+
+    setTimeout(function(){
+      fetch(API + '/rest/v1/rpc/get_site_stats', { method:'POST', headers:H, body:'{}' })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var n = Number(j && j.visit) || 0;
+          document.getElementById('visitCount').textContent = n.toLocaleString('fa-IR');
+          document.getElementById('visits').hidden = false;
+        }).catch(function(){});
+    }, 800);
+  })();
 
   // سال فوتر به عدد فارسی
   document.getElementById('y').textContent =
